@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="SINTONÍA — Sistema de Inteligencia, Observación y Análisis de Información.">
+<meta name="theme-color" content="#9F2241">
+<title>SINTONÍA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* SINTONÍA · sitio. Paleta, tipografía y tratamientos tomados del Manual de Identidad. */
+:root{
+  --guinda:#9F2241; --crema:#F6EFEA; --oro:#C9A227; --vino:#4A0C1D; --bermellon:#D2492A;
+  --tinta:#2B0E16; --crema-2:#EDE2DA; --papel:#FFFBF8; --linea:rgba(43,14,22,.14); --suave:#6b4f57;
+  --f-display:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --f-text:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --deg-noche:linear-gradient(160deg,rgba(74,12,29,.25) 0%,rgba(159,34,65,.70) 48%,rgba(74,12,29,.96) 100%);
+  --deg-fuego:linear-gradient(120deg,var(--vino) 0%,var(--guinda) 55%,var(--bermellon) 100%);
+  --r:6px; --top-h:68px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--f-text);font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:400}
+p{margin:0}
+img{max-width:100%;display:block}
+a{color:var(--guinda)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.mono{font-family:var(--f-data);font-size:.82em;letter-spacing:.04em}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:8px;background:var(--oro);color:var(--tinta);padding:10px 14px;z-index:99;border-radius:4px}
+.skip:focus{left:8px}
+[hidden]{display:none!important}
+
+/* ---------- Marca ---------- */
+.lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--crema)}
+.lockup svg{width:38px;height:38px;flex:none}
+.lockup .wm{font-family:var(--f-display);font-size:30px;line-height:1;letter-spacing:.03em}
+.lockup.sm svg{width:30px;height:30px}
+.lockup.sm .wm{font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:9px;border-radius:999px;font:700 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;padding:8px 14px 8px 11px;border:1.5px solid var(--oro);background:rgba(246,239,234,.10);color:var(--crema)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro);box-shadow:0 0 0 4px rgba(201,162,39,.25)}
+.pill.on-light{color:var(--guinda);background:rgba(255,255,255,.55);border-color:var(--guinda)}
+.pill.on-light::before{background:var(--guinda);box-shadow:0 0 0 4px rgba(159,34,65,.16)}
+
+/* ---------- Encabezado ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--guinda);background-image:linear-gradient(90deg,var(--vino),var(--guinda) 60%);color:var(--crema);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--top-h)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav a{color:var(--crema);text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:rgba(246,239,234,.12)}
+.nav a[aria-current="page"]{background:var(--crema);color:var(--guinda)}
+.menu-btn{display:none;align-items:center;gap:8px;background:transparent;border:1.5px solid rgba(246,239,234,.5);color:var(--crema);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;min-height:44px;cursor:pointer}
+.menu-btn svg{width:20px;height:20px}
+@media (max-width:980px){
+  .menu-btn{display:inline-flex}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--vino);padding:8px max(16px,env(safe-area-inset-left,0px)) 16px;box-shadow:0 18px 30px rgba(43,14,22,.25);display:none}
+  .nav.open{display:flex}
+  .nav a{font-size:17px;padding:15px 14px;border-radius:var(--r);border-bottom:1px solid rgba(246,239,234,.1)}
+  .nav a:last-child{border-bottom:0}
+}
+.session-bar{background:var(--tinta);color:var(--crema);font-size:14px}
+.session-bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:8px}
+.session-bar a,.session-bar button{color:var(--oro);background:none;border:0;font-weight:700;cursor:pointer;padding:6px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.session-bar .links{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:2px solid var(--guinda);background:var(--guinda);color:var(--crema);font:700 15px/1.2 var(--f-text);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--vino);border-color:var(--vino)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.ghost{background:transparent;color:var(--guinda)}
+.btn.ghost:hover{background:rgba(159,34,65,.08)}
+.btn.oro{background:var(--oro);border-color:var(--oro);color:var(--tinta)}
+.btn.oro:hover{background:#b48f1d;border-color:#b48f1d}
+.btn.light{background:var(--crema);border-color:var(--crema);color:var(--guinda)}
+.btn.sm{min-height:44px;padding:9px 16px;font-size:14px}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+
+/* ---------- Tratamiento fotográfico ---------- */
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.12)}
+.tint{position:absolute;inset:0;background:var(--deg-noche)}
+.tint.mul{mix-blend-mode:multiply;background:linear-gradient(160deg,rgba(159,34,65,.55),rgba(74,12,29,.75))}
+.grain{position:absolute;inset:0;background-image:var(--grano);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+
+/* ---------- Video ---------- */
+.player{position:relative;aspect-ratio:16/9;background:var(--vino);overflow:hidden;color:var(--crema);border-radius:var(--r)}
+.player video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.player .cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,4vw,48px);text-align:left;border:0;width:100%;color:inherit;background:var(--deg-fuego);cursor:pointer}
+.player .cover .ph{opacity:.9}
+.player .cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,12,29,.05) 20%,rgba(74,12,29,.88) 100%)}
+.player .cover .dial{position:absolute;right:-8%;top:-18%;width:60%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(246,239,234,.18);box-shadow:0 0 0 40px rgba(246,239,234,.04),0 0 0 80px rgba(246,239,234,.03)}
+.player .cover .txt{position:relative;display:grid;gap:12px;max-width:760px}
+.player .cover .eyebrow{font:500 12px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.player .cover .ttl{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(28px,5vw,64px);line-height:.95}
+.player .cover .who{font-weight:600;font-size:clamp(14px,1.6vw,17px);opacity:.92}
+.play{display:inline-flex;align-items:center;gap:12px;justify-self:start;margin-top:6px;background:var(--oro);color:var(--tinta);border-radius:999px;padding:12px 22px 12px 14px;font:800 15px/1 var(--f-text);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.play .disc{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tinta);color:var(--oro)}
+.play .disc svg{width:18px;height:18px;margin-left:2px}
+.player .cover:hover .play{background:#d9b33a}
+.player .note{position:absolute;inset:auto 0 0 0;background:rgba(43,14,22,.92);padding:12px 16px;font-size:14px}
+.player.sm .cover{padding:clamp(16px,3vw,28px)}
+.player.sm .cover .ttl{font-size:clamp(24px,3.2vw,38px)}
+.player.sm .play{font-size:14px;padding:10px 18px 10px 10px}
+.player.sm .play .disc{width:32px;height:32px}
+
+.hero{background:var(--tinta);padding-block:clamp(14px,3vw,32px) clamp(28px,5vw,56px)}
+.hero .player{box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero .cap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;color:rgba(246,239,234,.75);font-size:13.5px}
+
+/* ---------- Secciones ---------- */
+.sec{padding-block:clamp(48px,8vw,96px)}
+.sec.tight{padding-block:clamp(32px,5vw,56px)}
+.eyebrow{font:500 12.5px/1 var(--f-data);letter-spacing:.14em;text-transform:uppercase;color:var(--guinda)}
+.display{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(40px,7.2vw,92px);line-height:.92;letter-spacing:.005em;color:var(--guinda)}
+.h2{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(32px,4.6vw,56px);line-height:.95;color:var(--guinda)}
+.h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:1;color:var(--guinda)}
+.lead{font-size:clamp(17px,1.7vw,20px);font-weight:500;max-width:62ch}
+.prose p+p{margin-top:14px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,72px);align-items:end}
+.intro .prose{font-size:clamp(16px,1.5vw,18px);max-width:60ch}
+@media (max-width:820px){.intro{grid-template-columns:1fr}}
+.page-head{display:grid;gap:14px;margin-bottom:clamp(24px,4vw,40px)}
+.page-head p{max-width:64ch;color:var(--suave);font-size:17px}
+
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(32px,5vw,56px)}
+.kit div{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:18px;display:grid;gap:8px;align-content:start}
+.kit svg{width:28px;height:28px;color:var(--guinda)}
+.kit b{font-size:15px}
+.kit span{font-size:14px;color:var(--suave);line-height:1.45}
+@media (max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.kit{grid-template-columns:1fr}}
+
+.duo-wrap{background:var(--crema-2)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);align-items:start}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+.vcard{display:grid;gap:14px}
+.vcard .num{font:500 12px/1 var(--f-data);letter-spacing:.14em;color:var(--guinda)}
+.vcard h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--guinda)}
+.vcard p{color:var(--suave);max-width:56ch}
+.vcard.origen{background:var(--deg-fuego);color:var(--crema);padding:clamp(18px,2.6vw,28px);border-radius:var(--r);position:relative;overflow:hidden}
+.vcard.origen::after{content:"";position:absolute;inset:0;background-image:var(--grano);opacity:.18;mix-blend-mode:overlay;pointer-events:none}
+.vcard.origen>*{position:relative;z-index:1}
+.vcard.origen .num{color:var(--oro)}
+.vcard.origen h3{color:var(--crema)}
+.vcard.origen p{color:rgba(246,239,234,.88)}
+.vcard.origen blockquote{margin:0;font-weight:600;font-size:17px;border-left:3px solid var(--oro);padding-left:14px;font-style:italic}
+.credits{border-top:1px solid rgba(246,239,234,.25);padding-top:14px;display:grid;gap:6px}
+.credits .mono{color:var(--oro);text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
+.credits p{white-space:pre-line;font-size:14px}
+
+.ctas{background:var(--deg-fuego);color:var(--crema);position:relative;overflow:hidden}
+.ctas::after{content:"";position:absolute;inset:0;background-image:var(--grano);opacity:.2;mix-blend-mode:overlay;pointer-events:none}
+.ctas .wrap{position:relative;z-index:1;display:grid;gap:22px;justify-items:start}
+.ctas .h2{color:var(--crema)}
+.ctas .row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:520px){.ctas .row{flex-direction:column;align-self:stretch}.ctas .row .btn{width:100%}}
+
+/* ---------- Tarjetas de estado ---------- */
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.states{grid-template-columns:1fr}}
+.scard{position:relative;overflow:hidden;border-radius:var(--r);min-height:260px;color:var(--crema);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;gap:14px;text-decoration:none;isolation:isolate}
+.scard .ph,.scard .tint,.scard .grain{z-index:-1}
+.scard .tint{background:linear-gradient(180deg,rgba(74,12,29,.15) 10%,rgba(74,12,29,.92) 100%)}
+.scard h3{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(30px,3vw,38px);line-height:.95}
+.scard .btn{align-self:flex-start}
+.scard .mine{position:absolute;top:14px;left:14px}
+@media (max-width:560px){.scard{min-height:190px;padding:18px}.scard h3{font-size:32px}}
+
+/* ---------- Acceso ---------- */
+.access{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:start}
+@media (max-width:820px){.access{grid-template-columns:1fr}}
+.panel{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:14px}
+.field input,.field select,.field textarea{font:500 16px/1.4 var(--f-text);padding:12px 14px;min-height:48px;border-radius:var(--r);border:1.5px solid rgba(43,14,22,.25);background:#fff;color:var(--tinta);width:100%}
+.field input:focus,.field select:focus{border-color:var(--guinda);outline:none;box-shadow:0 0 0 3px rgba(159,34,65,.15)}
+.msg{font-size:14.5px;padding:12px 14px;border-radius:var(--r);background:rgba(210,73,42,.1);color:#8a2412;border:1px solid rgba(210,73,42,.3)}
+.msg.ok{background:rgba(201,162,39,.14);color:#5a4708;border-color:rgba(201,162,39,.4)}
+.back{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;font-size:15px;padding:8px 0;min-height:44px}
+.back svg{width:18px;height:18px;transform:rotate(180deg)}
+
+/* ---------- Reportes ---------- */
+.list{display:grid;gap:12px}
+.report{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:18px 20px}
+.report .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(159,34,65,.1);color:var(--guinda)}
+.report .ic svg{width:24px;height:24px}
+.report h3{font-weight:700;font-size:17px;line-height:1.3;font-family:var(--f-text)}
+.report dl{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0 0;font-family:var(--f-data);font-size:13px;color:var(--suave)}
+.report dt{display:inline;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.report dd{display:inline;margin:0 0 0 6px;color:var(--tinta)}
+@media (max-width:640px){.report{grid-template-columns:1fr;gap:12px}.report .ic{display:none}.report .btn{width:100%}}
+.empty{border:1.5px dashed rgba(43,14,22,.25);border-radius:var(--r);padding:28px 22px;text-align:center;color:var(--suave);font-weight:600;background:rgba(255,255,255,.4)}
+
+/* ---------- Cuentas ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;align-items:end}
+.filters .field{min-width:200px;flex:1 1 200px;max-width:320px}
+.accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+@media (max-width:420px){.accounts{grid-template-columns:1fr}}
+.acc{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start}
+.acc .meta{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:500 11.5px/1 var(--f-data);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--crema-2);color:var(--tinta)}
+.tag.g{background:rgba(159,34,65,.1);color:var(--guinda)}
+.acc h3{font-weight:700;font-size:17px;font-family:var(--f-text);line-height:1.3}
+.acc p{font-size:14.5px;color:var(--suave)}
+.acc .btn{justify-self:start}
+.count{font-family:var(--f-data);font-size:13px;color:var(--suave);margin-bottom:12px}
+
+/* ---------- Contenido ---------- */
+.folders .scard .ic{width:34px;height:34px;color:var(--oro)}
+.topic{margin-top:28px}
+.topic-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;border-bottom:2px solid var(--guinda);padding-bottom:10px;margin-bottom:16px}
+.topic-head h2{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1.05;color:var(--guinda)}
+.topic-head .mono{color:var(--suave)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+@media (max-width:560px){.pieces{grid-template-columns:1fr}}
+.piece{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.piece .thumb{aspect-ratio:4/5;background:var(--crema-2);display:grid;place-items:center;color:var(--guinda);overflow:hidden}
+.piece .thumb img{width:100%;height:100%;object-fit:cover}
+.piece .thumb svg{width:44px;height:44px;opacity:.6}
+.piece .body{padding:14px;display:grid;gap:8px;align-content:start}
+.piece h4{margin:0;font-size:15.5px;line-height:1.3}
+.piece p{font-size:13.5px;color:var(--suave)}
+.piece .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.piece .acts .btn{flex:1 1 auto}
+@media (max-width:560px){.piece{grid-template-columns:110px 1fr;grid-template-rows:none}.piece .thumb{aspect-ratio:auto;height:100%;min-height:130px}}
+
+/* ---------- Contacto ---------- */
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px}
+@media (max-width:700px){.contact{grid-template-columns:1fr}}
+.contact .panel svg{width:30px;height:30px;color:var(--guinda)}
+.contact .panel .val{font-size:18px;font-weight:700;word-break:break-word}
+.contact .panel .pend{color:var(--suave);font-weight:600}
+
+/* ---------- Pie ---------- */
+.foot{background:var(--vino);color:rgba(246,239,234,.85);padding-block:36px;font-size:14px}
+.foot-in{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center}
+.foot .mono{color:var(--oro)}
+@media (max-width:820px){.foot-in{grid-template-columns:1fr}}
+
+.loading{padding:60px 0;text-align:center;color:var(--suave);font-family:var(--f-data)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.bar-ic{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.pill{justify-self:start;align-self:start}
+.duo.mid{align-items:center}
+.guide .vcard.origen{align-self:stretch;align-content:center}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px;font-weight:600;color:var(--crema)}
+.steps li::marker{color:var(--oro);font-family:var(--f-data)}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--vino)}
+.preview-note{background:var(--oro);color:var(--tinta);font-size:13.5px;font-weight:600}
+.preview-note .wrap{padding-block:8px}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-marca" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="32" cy="32" r="29" stroke-width="3"/><path d="M8 32c4-12 8-12 12 0s8 12 12 0 8-12 12 0 8 12 12 0" stroke-width="3.4"/></g><circle cx="32" cy="32" r="3.6" fill="#C9A227"/></symbol>
+  <symbol id="i-escucha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></g></symbol>
+  <symbol id="i-protocolo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5.5H5v15h14v-15h-2"/><path d="M8.5 13l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-plantillas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 9h18M9 9v12"/></g></symbol>
+  <symbol id="i-tablero" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.3"/><path d="M4 21h16"/></g></symbol>
+  <symbol id="i-entrega" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></g></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-carpeta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></g></symbol>
+  <symbol id="i-candado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-descarga" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></symbol>
+  <symbol id="i-externo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+  <symbol id="i-correo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></g></symbol>
+  <symbol id="i-territorio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="lockup" href="#inicio" aria-label="SINTONÍA, inicio">
+      <svg aria-hidden="true"><use href="#i-marca"/></svg><span class="wm">SINTONÍA</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true"><use href="#i-menu"/></svg><span>Menú</span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#reportes" data-nav="reportes">Reportes por estado</a>
+      <a href="#cuentas" data-nav="cuentas">Cuentas para consultar</a>
+      <a href="#contenido" data-nav="contenido">Contenido digital</a>
+      <a href="#contacto" data-nav="contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="session-bar" id="sessionBar" hidden></div>
+
+<div class="preview-note" role="note"><div class="wrap">Vista previa del sitio. El acceso por estado, los reportes y los materiales funcionan en el sitio protegido.</div></div>
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="lockup sm" aria-hidden="true"><svg><use href="#i-marca"/></svg><span class="wm">SINTONÍA</span></div>
+    <p>Sistema de Inteligencia, Observación y Análisis de Información.<br>Escuchar a tiempo, responder con método.</p>
+    <p class="mono">Primera etapa · Quintana Roo · Jalisco · Sonora · Guanajuato</p>
+  </div>
+</footer>
+
+
+
+<script>window.__SINTONIA__ = {"states": [{"slug": "quintana-roo", "name": "Quintana Roo", "photo": "foto-quintana-roo.jpg"}, {"slug": "jalisco", "name": "Jalisco", "photo": "foto-jalisco.jpg"}, {"slug": "sonora", "name": "Sonora", "photo": "foto-sonora.jpg"}, {"slug": "guanajuato", "name": "Guanajuato", "photo": "foto-guanajuato.jpg"}], "videos": [{"id": "que-es", "order": 1, "title": "¿Qué es SINTONÍA?", "purpose": "Una compañera nos da la bienvenida y presenta el proyecto.", "presenter": "Por definir · compañera que presenta", "role": "", "credits": "", "src": "video-sonora.mp4", "poster": null, "captions": null, "mime": "video/mp4"}, {"id": "que-queremos", "order": 2, "title": "¿Qué queremos lograr?", "purpose": "Cómo las secretarías podemos escuchar lo que ocurre en nuestros estados, compartir información y coordinar una respuesta.", "presenter": "Por definir · segunda compañera", "role": "", "credits": "", "src": "video-quintana-roo.mp4", "poster": null, "captions": null, "mime": "video/mp4"}, {"id": "reportes", "order": 3, "title": "¿Cómo funciona el reporte por estado?", "purpose": "Te explicamos cómo entrar con la cuenta de tu estado, consultar tus reportes y descargarlos.", "presenter": "Por definir · compañera que presenta", "role": "", "credits": "", "src": "video-guanajuato.mp4", "poster": null, "captions": null, "mime": "video/mp4"}], "accounts": [], "platforms": ["Facebook", "Instagram", "X", "TikTok", "YouTube", "Threads", "Sitio web", "Medio digital"], "contact": {"email": "", "location": "", "map_url": ""}};</script>
+<script>
+/* SINTONÍA · sitio público. Navegación por hash, acceso por entidad y vistas. */
+(function () {
+  "use strict";
+  var main = document.getElementById("main");
+  var site = null;      // datos públicos
+  var me = { state: null }; // sesión estatal
+
+  // ---------- utilidades
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function icon(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function fecha(iso) {
+    if (!iso) return "";
+    var p = String(iso).split("-");
+    if (p.length < 3) return iso;
+    return parseInt(p[2], 10) + " " + MESES[parseInt(p[1], 10) - 1] + " " + p[0];
+  }
+  function api(url, opts) {
+    var DATA = window.__SINTONIA__;
+    return new Promise(function (resolve, reject) {
+      if (url === "/api/sitio") return resolve(DATA);
+      if (url === "/api/sesion") return resolve({ state: null });
+      var e = new Error("Esta es una vista previa pública. El acceso con usuario y contraseña, los reportes y los materiales de cada estado están solo en el sitio protegido.");
+      e.status = 403; reject(e);
+    });
+  }
+  function __apiOriginal(url, opts) {
+    opts = opts || {};
+    opts.credentials = "same-origin";
+    opts.headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var e = new Error(d.error || "Algo salió mal"); e.status = r.status; throw e; }
+        return d;
+      });
+    });
+  }
+  function stateName(slug) {
+    var s = site && site.states.find(function (x) { return x.slug === slug; });
+    return s ? s.name : slug;
+  }
+  function videoById(id) { return site.videos.find(function (x) { return x.id === id; }); }
+  function setTitle(t) { document.title = t ? t + " · SINTONÍA" : "SINTONÍA · Escuchar a tiempo, responder con método"; }
+
+  // ---------- encabezado y menú
+  var menuBtn = document.getElementById("menuBtn");
+  var nav = document.getElementById("nav");
+  menuBtn.addEventListener("click", function () {
+    var open = !nav.classList.contains("open");
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.querySelector("use").setAttribute("href", open ? "#i-cerrar" : "#i-menu");
+  });
+  function closeMenu() {
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.querySelector("use").setAttribute("href", "#i-menu");
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+  function markNav(section) {
+    nav.querySelectorAll("a").forEach(function (a) {
+      if (a.dataset.nav === section) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function renderSessionBar() {
+    var bar = document.getElementById("sessionBar");
+    if (!me.state) { bar.hidden = true; bar.innerHTML = ""; return; }
+    bar.hidden = false;
+    bar.innerHTML = '<div class="wrap"><span>' + icon("i-candado", "bar-ic") +
+      'Sesión activa · <b>' + esc(stateName(me.state)) + '</b></span><span class="links">' +
+      '<a href="#reportes--' + me.state + '">Mis reportes</a><a href="#contenido--' + me.state + '">Mi contenido</a>' +
+      '<button type="button" id="logoutBtn">Cerrar sesión</button></span></div>';
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      api("/api/salir", { method: "POST", body: "{}" }).finally(function () { me.state = null; renderSessionBar(); route(); });
+    });
+  }
+
+  // ---------- reproductor
+  function playerHTML(v, opts) {
+    opts = opts || {};
+    var cover = v.poster ? '<span class="ph" style="background-image:url(\'' + esc(v.poster) + '\')"></span><span class="tint mul"></span>' : '<span class="dial"></span>';
+    return '<div class="player' + (opts.sm ? " sm" : "") + '" data-video="' + esc(v.id) + '">' +
+      '<button class="cover" type="button" aria-label="' + esc(opts.label || "Reproducir video") + ': ' + esc(v.title) + '">' +
+      cover + '<span class="shade"></span><span class="grain"></span>' +
+      '<span class="txt">' +
+      (opts.eyebrow ? '<span class="eyebrow">' + esc(opts.eyebrow) + '</span>' : "") +
+      (opts.showTitle === false ? "" : '<span class="ttl">' + esc(v.title) + '</span>') +
+      (v.presenter && v.presenter.indexOf("Por definir") !== 0 ? '<span class="who">' + esc(v.presenter) + (v.role ? " · " + esc(v.role) : "") + '</span>' : "") +
+      '<span class="play"><span class="disc">' + icon("i-play") + '</span>' + esc(opts.label || "Reproducir video") + '</span>' +
+      '</span></button></div>';
+  }
+  function bindPlayers(root) {
+    root.querySelectorAll(".player").forEach(function (box) {
+      var v = site.videos.find(function (x) { return x.id === box.dataset.video; });
+      var btn = box.querySelector(".cover");
+      btn.addEventListener("click", function () {
+        if (!v.src) {
+          if (!box.querySelector(".note")) {
+            var n = document.createElement("p");
+            n.className = "note"; n.setAttribute("role", "status");
+            n.textContent = "Estamos preparando este video. Muy pronto podrás verlo aquí.";
+            box.appendChild(n);
+          }
+          return;
+        }
+        // El video se descarga solo cuando la persona pulsa reproducir.
+        var video = document.createElement("video");
+        video.controls = true; video.playsInline = true; video.preload = "auto";
+        video.setAttribute("playsinline", "");
+        if (v.poster) video.poster = v.poster;
+        var src = document.createElement("source"); src.src = v.src;
+        if (v.mime && v.mime !== "video/quicktime") src.type = v.mime;
+        video.appendChild(src);
+        if (v.captions) {
+          var tr = document.createElement("track");
+          tr.kind = "subtitles"; tr.srclang = "es"; tr.label = "Español"; tr.src = v.captions;
+          video.appendChild(tr);
+        }
+        video.setAttribute("aria-label", v.title);
+        box.innerHTML = ""; box.appendChild(video);
+        // Pausa los demás videos al reproducir uno.
+        video.addEventListener("play", function () {
+          document.querySelectorAll(".player video").forEach(function (o) { if (o !== video) o.pause(); });
+        });
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+        video.focus();
+      });
+    });
+  }
+
+  // ---------- vistas
+  function viewHome() {
+    setTitle(""); markNav("inicio");
+    var v1 = videoById("que-es"), v2 = videoById("que-queremos");
+    var mineR = me.state ? "#reportes--" + me.state : "#reportes";
+    var mineC = me.state ? "#contenido--" + me.state : "#contenido";
+    main.innerHTML =
+      '<section class="hero"><div class="wrap">' +
+        playerHTML(v1, { label: "Reproducir presentación", eyebrow: "01 · Bienvenida" }) +
+        '<div class="cap"><span>' + esc(v1.purpose) + '</span><span class="mono">Subtítulos · volumen · pantalla completa</span></div>' +
+      '</div></section>' +
+
+      '<section class="sec"><div class="wrap">' +
+        '<div class="intro">' +
+          '<div style="display:grid;gap:18px"><span class="pill on-light">SINTONÍA</span><h1 class="display">Escuchar a tiempo, responder con método</h1></div>' +
+          '<div class="prose"><p class="lead">SINTONÍA nació de una necesidad que compartimos quienes hacemos comunicación en los estados.</p>' +
+          '<p>Cuando un tema empieza a crecer, necesitamos saber de dónde viene, qué datos tenemos y con quién podemos contar. Por eso reunimos en un mismo espacio el monitoreo, los protocolos de respuesta, las plantillas y el tablero.</p>' +
+          '<p><b>Lo que aprende un equipo puede ayudar a otro a responder a tiempo.</b></p></div>' +
+        '</div>' +
+        '<div class="kit">' +
+          '<div>' + icon("i-escucha") + '<b>Monitoreo</b><span>Escuchamos lo que pasa en cada estado y detectamos los picos en sus primeras horas.</span></div>' +
+          '<div>' + icon("i-protocolo") + '<b>Protocolo de respuesta</b><span>Un semáforo con plazos claros: sabemos cuándo y cómo responder.</span></div>' +
+          '<div>' + icon("i-plantillas") + '<b>Plantillas</b><span>Carruseles, tarjetas de dato y video vertical con una misma voz.</span></div>' +
+          '<div>' + icon("i-tablero") + '<b>Tablero</b><span>Medimos cada lunes, con los mismos indicadores en los cuatro estados.</span></div>' +
+        '</div>' +
+      '</div></section>' +
+
+      '<section class="sec duo-wrap"><div class="wrap">' +
+        '<div class="duo mid">' +
+          playerHTML(v2, { sm: true, showTitle: false, label: "Reproducir video" }) +
+          '<article class="vcard"><span class="num">02 · Objetivos</span><h2 class="h2">' + esc(v2.title) + '</h2>' +
+            '<p class="lead" style="color:var(--suave)">' + esc(v2.purpose) + '</p></article>' +
+        '</div>' +
+      '</div></section>' +
+
+      '<section class="sec ctas"><div class="wrap">' +
+        '<span class="pill">Tu estado</span>' +
+        '<h2 class="h2">Entra a trabajar</h2>' +
+        '<p class="lead" style="color:rgba(246,239,234,.9)">Con la cuenta de tu secretaría consultas tus reportes y los materiales de tu territorio.</p>' +
+        '<div class="row"><a class="btn oro" href="' + mineR + '">' + icon("i-entrega") + 'Consultar mi reporte</a>' +
+        '<a class="btn light" href="' + mineC + '">' + icon("i-carpeta") + 'Ver contenido de mi estado</a></div>' +
+      '</div></section>';
+    bindPlayers(main);
+  }
+
+  function stateCards(base, btnLabel, isFolder) {
+    return '<div class="states' + (isFolder ? " folders" : "") + '">' + site.states.map(function (s) {
+      return '<a class="scard" href="#' + base + '--' + s.slug + '">' +
+        '<span class="ph" style="background-image:url(\'' + esc(s.photo) + '\')"></span><span class="tint"></span><span class="grain"></span>' +
+        (me.state === s.slug ? '<span class="pill mine">Tu sesión</span>' : "") +
+        (isFolder ? icon("i-carpeta", "ic") : "") +
+        '<h3>' + esc(s.name) + '</h3><span class="btn oro sm">' + esc(btnLabel) + icon("i-flecha") + '</span></a>';
+    }).join("") + '</div>';
+  }
+
+  function viewReportsIndex() {
+    setTitle("Reportes por estado"); markNav("reportes");
+    var guia = videoById("reportes");
+    main.innerHTML = '<section class="sec"><div class="wrap">' +
+      '<div class="page-head"><span class="eyebrow">Acceso por entidad</span><h1 class="h2">Reportes por estado</h1>' +
+      '<p>Cada secretaría consulta solo los reportes de su entidad. Elige tu estado e ingresa con tu usuario y contraseña.</p></div>' +
+      (guia ? '<div class="duo mid guide">' +
+        playerHTML(guia, { sm: true, showTitle: false, label: "Ver cómo funciona" }) +
+        '<article class="vcard origen"><span class="num">Guía</span><h2 class="h3" style="color:var(--crema)">' + esc(guia.title) + '</h2>' +
+          '<p>' + esc(guia.purpose) + '</p>' +
+          '<ol class="steps"><li>Elige tu estado.</li><li>Ingresa con el usuario y la contraseña de tu secretaría.</li><li>Descarga tus reportes en PDF, del más reciente al más antiguo.</li></ol>' +
+        '</article></div>' : "") +
+      '<h2 class="h3" style="margin:clamp(32px,5vw,48px) 0 18px">Elige tu estado</h2>' +
+      stateCards("reportes", "Acceder a reportes") + '</div></section>';
+    bindPlayers(main);
+  }
+
+  function loginView(slug, section, volver) {
+    var name = stateName(slug);
+    var other = me.state && me.state !== slug;
+    main.innerHTML = '<section class="sec"><div class="wrap">' +
+      '<a class="back" href="#' + section + '">' + icon("i-flecha") + 'Todas las entidades</a>' +
+      '<div class="access">' +
+        '<div class="page-head" style="margin:0"><span class="eyebrow">Acceso restringido</span><h1 class="h2">' + esc(name) + '</h1>' +
+        '<p>Ingresa con la cuenta de tu secretaría. Con una sola sesión consultas tus reportes y tu contenido digital.</p>' +
+        (other ? '<p class="msg">Tienes abierta la sesión de ' + esc(stateName(me.state)) + '. Al ingresar aquí cambiarás de entidad.</p>' : "") + '</div>' +
+        '<form class="panel" id="loginForm" autocomplete="on" novalidate>' +
+          '<div class="lockup" style="color:var(--guinda)"><svg aria-hidden="true"><use href="#i-marca"/></svg><span class="wm" style="font-size:26px">SINTONÍA</span></div>' +
+          '<div class="field"><label for="lu">Usuario</label><input id="lu" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>' +
+          '<div class="field"><label for="lp">Contraseña</label><input id="lp" name="password" type="password" autocomplete="current-password" required></div>' +
+          '<p class="msg" id="loginMsg" role="alert" hidden></p>' +
+          '<button class="btn" type="submit">' + icon("i-candado") + 'Ingresar</button>' +
+          '<p style="font-size:13.5px;color:var(--suave)">¿No tienes tus datos de acceso? Escríbenos desde <a href="#contacto">Contacto</a>.</p>' +
+        '</form>' +
+      '</div></div></section>';
+    var f = document.getElementById("loginForm");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var msg = document.getElementById("loginMsg");
+      var btn = f.querySelector("button[type=submit]");
+      msg.hidden = true; btn.setAttribute("aria-disabled", "true");
+      api("/api/acceso", { method: "POST", body: JSON.stringify({ state: slug, user: f.username.value.trim(), password: f.password.value }) })
+        .then(function () {
+          me.state = slug; renderSessionBar();
+          var target = "#" + section + "--" + slug;
+          if (location.hash !== target) location.hash = target; else route();
+          // Si llegó desde el enlace directo de un archivo, lo abrimos ya con la sesión autorizada.
+          if (volver && /^\/archivo\/[a-z]+\/[A-Za-z0-9_-]+(\?descargar=1)?$/.test(volver)) {
+            setTimeout(function () { location.assign(volver); }, 300);
+          }
+        })
+        .catch(function (err) { msg.textContent = err.message; msg.hidden = false; btn.removeAttribute("aria-disabled"); f.password.select(); });
+    });
+    setTimeout(function () { var u = document.getElementById("lu"); if (u && window.innerWidth > 820) u.focus(); }, 50);
+  }
+
+  function viewReports(slug, volver) {
+    if (!site.states.some(function (s) { return s.slug === slug; })) return notFound();
+    setTitle("Reportes · " + stateName(slug)); markNav("reportes");
+    if (me.state !== slug) return loginView(slug, "reportes", volver);
+    main.innerHTML = '<div class="loading">Cargando reportes…</div>';
+    api("/api/estado/reportes").then(function (d) {
+      var items = d.reports;
+      main.innerHTML = '<section class="sec"><div class="wrap">' +
+        '<a class="back" href="#reportes">' + icon("i-flecha") + 'Todas las entidades</a>' +
+        '<div class="page-head"><span class="eyebrow">Reportes · ' + esc(stateName(slug)) + '</span><h1 class="h2">Nuestros reportes</h1>' +
+        '<p>Del más reciente al más antiguo. Los archivos solo se abren con una sesión autorizada de ' + esc(stateName(slug)) + '.</p></div>' +
+        (items.length ? '<div class="list">' + items.map(function (r) {
+          return '<article class="report"><span class="ic">' + icon("i-entrega") + '</span><div><h3>' + esc(r.title) + '</h3>' +
+            '<dl><div><dt>Periodo</dt><dd>' + esc(r.period || "—") + '</dd></div><div><dt>Publicado</dt><dd>' + esc(fecha(r.published)) + '</dd></div></dl></div>' +
+            '<a class="btn" href="' + esc(r.href) + '?descargar=1">' + icon("i-descarga") + 'Descargar PDF</a></article>';
+        }).join("") + '</div>' : '<p class="empty">Aún no hay reportes disponibles para este estado.</p>') +
+        '<p style="margin-top:28px"><a class="btn ghost" href="#contenido--' + slug + '">' + icon("i-carpeta") + 'Ver contenido de mi estado</a></p>' +
+        '</div></section>';
+    }).catch(function (e) { if (e.status === 401) { me.state = null; renderSessionBar(); loginView(slug, "reportes", volver); } else failView(e); });
+  }
+
+  function viewAccounts() {
+    setTitle("Cuentas para consultar"); markNav("cuentas");
+    var all = site.accounts;
+    var platforms = Array.from(new Set(all.map(function (a) { return a.platform; }))).sort();
+    main.innerHTML = '<section class="sec"><div class="wrap">' +
+      '<div class="page-head"><span class="eyebrow">Directorio de monitoreo</span><h1 class="h2">Cuentas para consultar</h1>' +
+      '<p>Cuentas y medios que revisamos para el monitoreo. Todos los enlaces los proporciona el equipo SINTONÍA.</p></div>' +
+      '<div class="filters"><div class="field"><label for="fe">Entidad</label><select id="fe"><option value="">Todas</option>' +
+        site.states.map(function (s) { return '<option value="' + s.slug + '">' + esc(s.name) + '</option>'; }).join("") +
+        '<option value="todas">Alcance nacional</option></select></div>' +
+      '<div class="field"><label for="fp">Plataforma</label><select id="fp"><option value="">Todas</option>' +
+        platforms.map(function (p) { return '<option>' + esc(p) + '</option>'; }).join("") + '</select></div></div>' +
+      '<p class="count" id="accCount" aria-live="polite"></p><div class="accounts" id="accList"></div></div></section>';
+    var fe = document.getElementById("fe"), fp = document.getElementById("fp");
+    if (me.state) fe.value = me.state;
+    function draw() {
+      var list = all.filter(function (a) {
+        var okE = !fe.value || a.state === fe.value || (fe.value !== "todas" && a.state === "todas");
+        return okE && (!fp.value || a.platform === fp.value);
+      });
+      document.getElementById("accCount").textContent = list.length + (list.length === 1 ? " cuenta" : " cuentas");
+      document.getElementById("accList").innerHTML = list.length ? list.map(function (a) {
+        return '<article class="acc"><div class="meta"><span class="tag g">' + esc(a.platform) + '</span><span class="tag">' +
+          esc(a.state === "todas" ? "Nacional" : stateName(a.state)) + '</span></div><h3>' + esc(a.name) + '</h3>' +
+          (a.description ? '<p>' + esc(a.description) + '</p>' : "") +
+          '<a class="btn sm ghost" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + icon("i-externo") + 'Abrir cuenta</a></article>';
+      }).join("") : '<p class="empty" style="grid-column:1/-1">' + (all.length ? "No hay cuentas con estos filtros." : "Estamos integrando el directorio. Muy pronto encontrarás aquí las cuentas para tu monitoreo.") + '</p>';
+    }
+    fe.addEventListener("change", draw); fp.addEventListener("change", draw); draw();
+  }
+
+  function viewContentIndex() {
+    setTitle("Contenido digital"); markNav("contenido");
+    main.innerHTML = '<section class="sec"><div class="wrap">' +
+      '<div class="page-head"><span class="eyebrow">Biblioteca por estado</span><h1 class="h2">Contenido digital</h1>' +
+      '<p>Cada carpeta reúne los materiales que preparamos según lo que ocurre en el territorio: tarjetas de dato, aclaraciones, carruseles, historias y textos sugeridos.</p></div>' +
+      stateCards("contenido", "Abrir carpeta", true) + '</div></section>';
+  }
+
+  function fmtIcon(m) {
+    var f = (m.format || "").toLowerCase();
+    if (m.kind === "link") return "i-plantillas";
+    if (/video|historia|mp4|mov/.test(f)) return "i-play";
+    if (/texto|copy|aclaraci/.test(f)) return "i-entrega";
+    return "i-plantillas";
+  }
+
+  function viewContent(slug, volver) {
+    if (!site.states.some(function (s) { return s.slug === slug; })) return notFound();
+    setTitle("Contenido · " + stateName(slug)); markNav("contenido");
+    if (me.state !== slug) return loginView(slug, "contenido", volver);
+    main.innerHTML = '<div class="loading">Abriendo carpeta…</div>';
+    api("/api/estado/materiales").then(function (d) {
+      var groups = [], byKey = {};
+      d.materials.forEach(function (m) {
+        var k = m.topic + "|" + m.date;
+        if (!byKey[k]) { byKey[k] = { topic: m.topic, date: m.date, items: [] }; groups.push(byKey[k]); }
+        byKey[k].items.push(m);
+      });
+      groups.forEach(function (g) { g.items.sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); });
+      main.innerHTML = '<section class="sec"><div class="wrap">' +
+        '<a class="back" href="#contenido">' + icon("i-flecha") + 'Todas las carpetas</a>' +
+        '<div class="page-head"><span class="eyebrow">Carpeta · ' + esc(stateName(slug)) + '</span><h1 class="h2">Contenido de nuestro estado</h1>' +
+        '<p>Organizado por tema o situación, del más reciente al más antiguo.</p></div>' +
+        (groups.length ? groups.map(function (g) {
+          return '<section class="topic"><div class="topic-head"><h2>' + esc(g.topic) + '</h2><span class="mono">' + esc(fecha(g.date)) + ' · ' + g.items.length + (g.items.length === 1 ? " pieza" : " piezas") + '</span></div>' +
+            '<div class="pieces">' + g.items.map(function (m) {
+              var thumb = m.preview_href ? '<img src="' + esc(m.preview_href) + '" alt="" loading="lazy" decoding="async">' : icon(fmtIcon(m));
+              var acts = "";
+              if (m.kind === "link" && m.url) acts += '<a class="btn sm" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' + icon("i-externo") + 'Abrir plantilla editable</a>';
+              if (m.href) acts += '<a class="btn sm" href="' + esc(m.href) + '?descargar=1">' + icon("i-descarga") + 'Descargar</a>';
+              return '<article class="piece"><div class="thumb">' + thumb + '</div><div class="body">' +
+                '<span class="tag g" style="justify-self:start">' + esc(m.format || "Pieza") + '</span><h4>' + esc(m.name) + '</h4>' +
+                (m.note ? '<p>' + esc(m.note) + '</p>' : "") + '<div class="acts">' + acts + '</div></div></article>';
+            }).join("") + '</div></section>';
+        }).join("") : '<p class="empty">Aún no hay materiales en esta carpeta. Los iremos sumando según lo que ocurra en el estado.</p>') +
+        '<p style="margin-top:32px"><a class="btn ghost" href="#reportes--' + slug + '">' + icon("i-entrega") + 'Ir a mis reportes</a></p>' +
+        '</div></section>';
+    }).catch(function (e) { if (e.status === 401) { me.state = null; renderSessionBar(); loginView(slug, "contenido", volver); } else failView(e); });
+  }
+
+  function viewContact() {
+    setTitle("Contacto"); markNav("contacto");
+    var c = site.contact || {};
+    main.innerHTML = '<section class="sec"><div class="wrap">' +
+      '<div class="page-head"><span class="eyebrow">Contacto</span><h1 class="display" style="font-size:clamp(44px,8vw,96px)">Contáctanos</h1>' +
+      '<p>Escríbenos para pedir tus datos de acceso, proponer una cuenta para el directorio o compartir lo que está pasando en tu estado.</p></div>' +
+      '<div class="contact">' +
+        '<div class="panel">' + icon("i-correo") + '<span class="eyebrow">Correo institucional</span>' +
+          (c.email ? '<a class="val" href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a><a class="btn" href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent("SINTONÍA") + '">Escribir correo</a>'
+                   : '<span class="val pend">Por confirmar</span>') + '</div>' +
+        '<div class="panel">' + icon("i-territorio") + '<span class="eyebrow">Ubicación</span>' +
+          (c.location ? '<span class="val" style="white-space:pre-line">' + esc(c.location) + '</span>' + (c.map_url ? '<a class="btn ghost" href="' + esc(c.map_url) + '" target="_blank" rel="noopener noreferrer">' + icon("i-externo") + 'Ver mapa</a>' : "")
+                      : '<span class="val pend">Por confirmar</span>') + '</div>' +
+      '</div></div></section>';
+  }
+
+  function notFound() {
+    setTitle("No encontrado"); markNav("");
+    main.innerHTML = '<section class="sec"><div class="wrap"><h1 class="h2">No encontramos esta página</h1><p style="margin-top:16px"><a class="btn" href="#inicio">Volver al inicio</a></p></div></section>';
+  }
+  function failView(e) {
+    main.innerHTML = '<section class="sec"><div class="wrap"><p class="msg">' + esc(e.message || "No pudimos cargar la información. Revisa tu conexión e inténtalo de nuevo.") + '</p></div></section>';
+  }
+
+  // ---------- rutas
+  function route() {
+    closeMenu();
+    var h = location.hash.replace(/^#/, "") || "/";
+    if (h === "main") { main.focus(); return; }
+    var q = "", i = h.indexOf("?");
+    if (i >= 0) { q = h.slice(i + 1); h = h.slice(0, i); }
+    var params = new URLSearchParams(q);
+    var parts = h.split(/--|\//).filter(Boolean); if (parts[0] === "inicio") parts = [];
+    var volver = params.get("volver");
+    if (!parts.length) viewHome();
+    else if (parts[0] === "reportes" && !parts[1]) viewReportsIndex();
+    else if (parts[0] === "reportes") viewReports(parts[1], volver);
+    else if (parts[0] === "acceso" && parts[1]) {
+      // Llegada desde un enlace directo a un archivo protegido.
+      viewReports(parts[1], volver);
+    }
+    else if (parts[0] === "cuentas") viewAccounts();
+    else if (parts[0] === "contenido" && !parts[1]) viewContentIndex();
+    else if (parts[0] === "contenido") viewContent(parts[1], volver);
+    else if (parts[0] === "contacto") viewContact();
+    else notFound();
+    window.scrollTo(0, 0);
+    if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".nav")) main.focus({ preventScroll: true });
+  }
+
+  Promise.all([api("/api/sitio"), api("/api/sesion")]).then(function (r) {
+    site = r[0]; me.state = r[1].state;
+    renderSessionBar();
+    window.addEventListener("hashchange", route);
+    route();
+  }).catch(failView);
+})();
+
+</script>
+</body>
+</html>
